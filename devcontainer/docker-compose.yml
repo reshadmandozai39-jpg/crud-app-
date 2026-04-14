@@ -3,20 +3,12 @@ version: '3.8'
 services:
   mariadb:
     image: mariadb
-    hostname: mariadb
     container_name: mariadb
     environment:
       MYSQL_ROOT_PASSWORD: rootpwd
-      MYSQL_DATABASE: api
+      MYSQL_DATABASE: root
       MYSQL_USER: root
       MYSQL_PASSWORD: rootpwd
+    ports:
+      - '3306:3306'
     restart: always
-
-  # adminer:
-  #   image: adminer
-  #   container_name: adminer
-  #   restart: always
-  #   ports:
-  #     - '8080:8080'
-  #   depends_on:
-  #     - mariadb
