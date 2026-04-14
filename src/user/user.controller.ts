@@ -14,7 +14,7 @@ import { User } from './dto/user.entity';
 export class UserController {
   constructor(private readonly UserService: UserService) {}
 
-  @Post()
+  @Post('signup')
   create(@Body() data: Partial<User>) {
     return this.UserService.createUser(data);
   }
